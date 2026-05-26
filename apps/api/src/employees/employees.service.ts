@@ -12,10 +12,7 @@ export class EmployeesService {
   async create(createEmployeeDto: CreateEmployeeDto) {
     try {
       return await this.prisma.employee.create({
-        data: {
-          ...createEmployeeDto,
-          joiningDate: new Date(createEmployeeDto.joiningDate),
-        },
+        data: this.toCreateData(createEmployeeDto),
       });
     } catch (error) {
       this.handleKnownPrismaError(error);
@@ -69,12 +66,7 @@ export class EmployeesService {
     try {
       return await this.prisma.employee.update({
         where: { id },
-        data: {
-          ...updateEmployeeDto,
-          joiningDate: updateEmployeeDto.joiningDate
-            ? new Date(updateEmployeeDto.joiningDate)
-            : undefined,
-        },
+        data: this.toUpdateData(updateEmployeeDto),
       });
     } catch (error) {
       this.handleKnownPrismaError(error);
@@ -130,6 +122,35 @@ export class EmployeesService {
     if (!employee) {
       throw new NotFoundException(`Employee ${id} was not found`);
     }
+  }
+
+  private toCreateData(
+    dto: CreateEmployeeDto,
+  ): Prisma.EmployeeUncheckedCreateInput {
+    const { baseSalary, joiningDate, ...employeeData } = dto;
+
+    return {
+      ...employeeData,
+      joiningDate: new Date(joiningDate),
+      annualSalaryCents: this.toMinorUnits(baseSalary),
+    };
+  }
+
+  private toUpdateData(
+    dto: UpdateEmployeeDto,
+  ): Prisma.EmployeeUncheckedUpdateInput {
+    const { baseSalary, joiningDate, ...employeeData } = dto;
+
+    return {
+      ...employeeData,
+      joiningDate: joiningDate ? new Date(joiningDate) : undefined,
+      annualSalaryCents: baseSalary ? this.toMinorUnits(baseSalary) : undefined,
+    };
+  }
+
+  private toMinorUnits(amount: string) {
+    const [major, minor = ''] = amount.split('.');
+    return Number(major) * 100 + Number(minor.padEnd(2, '0'));
   }
 
   private handleKnownPrismaError(error: unknown) {

@@ -8,27 +8,34 @@ datasource db {
 }
 
 model Employee {
-  id             String         @id @default(cuid())
-  employeeCode   String         @unique
-  firstName      String
-  lastName       String
-  email          String         @unique
-  phone          String?
-  department     Department
-  role           String
-  employmentType EmploymentType
-  status         EmployeeStatus @default(ACTIVE)
-  joiningDate    DateTime
-  location       String?
-  baseSalary     Decimal
-  currency       String         @default("INR")
-  createdAt      DateTime       @default(now())
-  updatedAt      DateTime       @updatedAt
+  id                String         @id @default(cuid())
+  employeeCode      String         @unique
+  firstName         String
+  lastName          String
+  email             String         @unique
+  phone             String?
+  department        Department
+  role              String
+  employmentType    EmploymentType
+  status            EmployeeStatus @default(ACTIVE)
+  joiningDate       DateTime
+  location          String?
+  annualSalaryCents Int
+  currency          String         @default("INR")
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
 
-  @@index([department])
-  @@index([status])
-  @@index([role])
-  @@index([joiningDate])
+  @@index([createdAt, id], map: "idx_employee_created_at_id")
+  @@index([status, createdAt, id], map: "idx_employee_status_created_at_id")
+  @@index([department, status, createdAt, id], map: "idx_employee_department_status_created_at_id")
+  @@index([role, status, createdAt, id], map: "idx_employee_role_status_created_at_id")
+  @@index([location, status], map: "idx_employee_location_status")
+  @@index([employmentType, status], map: "idx_employee_employment_type_status")
+  @@index([joiningDate, id], map: "idx_employee_joining_date_id")
+  @@index([lastName, firstName, id], map: "idx_employee_name")
+  @@index([status, annualSalaryCents], map: "idx_employee_status_salary")
+  @@index([status, department, annualSalaryCents], map: "idx_employee_status_department_salary")
+  @@index([status, role, annualSalaryCents], map: "idx_employee_status_role_salary")
 }
 
 enum Department {

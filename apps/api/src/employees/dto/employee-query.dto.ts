@@ -17,6 +17,7 @@ export type EmployeeSortField =
   | 'email'
   | 'department'
   | 'role'
+  | 'annualSalaryCents'
   | 'joiningDate';
 
 export class EmployeeQueryDto {
@@ -57,6 +58,7 @@ export class EmployeeQueryDto {
     'email',
     'department',
     'role',
+    'annualSalaryCents',
     'joiningDate',
   ])
   sortBy: EmployeeSortField = 'createdAt';

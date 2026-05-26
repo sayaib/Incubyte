@@ -45,3 +45,16 @@ sortOrder
 - Global validation
 - Employee CRUD API skeleton
 - Initial service tests
+
+## Schema Performance Notes
+
+The employee schema is tuned for 10,000+ rows and the expected API access patterns:
+
+- `employeeCode` and `email` are unique, which also creates indexes for exact lookup and duplicate protection.
+- Salary is stored as `annualSalaryCents` so SQLite can sort and aggregate with integer arithmetic.
+- List endpoints use composite indexes ending in `createdAt, id` for stable paginated ordering.
+- Department, role, status, location, and employment type filters have indexes shaped around common filtered lists.
+- Salary insight queries can use status-first salary indexes for active payroll totals, top earners, and department/role salary breakdowns.
+- Name sorting has a dedicated `lastName, firstName, id` index.
+
+Substring search with `contains` is intentionally not over-indexed because normal SQLite B-tree indexes do not help leading-wildcard searches. If search becomes a hot path, the next step is SQLite FTS or PostgreSQL trigram search.

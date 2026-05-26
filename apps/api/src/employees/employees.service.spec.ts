@@ -16,7 +16,7 @@ describe('EmployeesService', () => {
     status: EmployeeStatus.ACTIVE,
     joiningDate: new Date('2024-01-15'),
     location: 'Bengaluru',
-    baseSalary: '1200000',
+    annualSalaryCents: 120000000,
     currency: 'INR',
     createdAt: new Date(),
     updatedAt: new Date(),
