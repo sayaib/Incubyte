@@ -15,16 +15,30 @@ const BATCH_SIZE = 500;
 const RANDOM_SEED = 20260526;
 
 const departments = Object.values(Department) as Department[];
-const locations = [
-  'Bengaluru',
-  'Chennai',
-  'Delhi',
-  'Hyderabad',
-  'Kolkata',
-  'Mumbai',
-  'Pune',
-  'Remote',
-];
+const locationsByCountry: Record<string, string[]> = {
+  India: [
+    'Bengaluru',
+    'Chennai',
+    'Delhi',
+    'Hyderabad',
+    'Kolkata',
+    'Mumbai',
+    'Pune',
+  ],
+  'United States': [
+    'Austin',
+    'Chicago',
+    'New York',
+    'San Francisco',
+    'Seattle',
+  ],
+  'United Kingdom': ['London', 'Manchester', 'Bristol', 'Edinburgh'],
+  Germany: ['Berlin', 'Hamburg', 'Munich', 'Frankfurt'],
+  Canada: ['Toronto', 'Vancouver', 'Montreal', 'Calgary'],
+  Australia: ['Sydney', 'Melbourne', 'Brisbane', 'Perth'],
+  Singapore: ['Singapore'],
+};
+const countries = Object.keys(locationsByCountry);
 
 const rolesByDepartment: Record<Department, string[]> = {
   [Department.ENGINEERING]: [
@@ -154,6 +168,7 @@ function buildEmployees(
     const department = pick(departments, random);
     const firstName = pick(firstNames, random);
     const lastName = pick(lastNames, random);
+    const country = pick(countries, random);
     const employeeCode = `EMP${index.toString().padStart(5, '0')}`;
     const role = pick(rolesByDepartment[department], random);
     const status = weightedPick(
@@ -188,7 +203,8 @@ function buildEmployees(
         new Date('2026-05-01T00:00:00.000Z'),
         random,
       ),
-      location: pick(locations, random),
+      location: pick(locationsByCountry[country], random),
+      country,
       annualSalaryCents: randomSalaryCents(department, random),
       currency: 'INR',
     });

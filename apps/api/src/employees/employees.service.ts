@@ -101,6 +101,10 @@ export class EmployeesService {
       };
     }
 
+    if (query.country) {
+      where.country = query.country;
+    }
+
     if (query.search) {
       where.OR = [
         { employeeCode: { contains: query.search } },

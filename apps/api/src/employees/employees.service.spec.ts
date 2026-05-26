@@ -16,6 +16,7 @@ describe('EmployeesService', () => {
     status: EmployeeStatus.ACTIVE,
     joiningDate: new Date('2024-01-15'),
     location: 'Bengaluru',
+    country: 'India',
     annualSalaryCents: 120000000,
     currency: 'INR',
     createdAt: new Date(),
@@ -54,6 +55,7 @@ describe('EmployeesService', () => {
         role: employee.role,
         employmentType: employee.employmentType,
         joiningDate: '2024-01-15',
+        country: employee.country,
         baseSalary: '1200000',
       }),
     ).resolves.toEqual(employee);
@@ -80,6 +82,7 @@ describe('EmployeesService', () => {
         role: employee.role,
         employmentType: employee.employmentType,
         joiningDate: '2024-01-15',
+        country: employee.country,
         baseSalary: '1200000',
       }),
     ).rejects.toBeInstanceOf(ConflictException);

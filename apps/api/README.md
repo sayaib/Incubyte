@@ -31,11 +31,26 @@ search
 department
 status
 role
+country
 page
 limit
 sortBy
 sortOrder
 ```
+
+## Salary Insight Endpoints
+
+```text
+GET /api/salary-insights/min-salary-by-country
+GET /api/salary-insights/max-salary-by-country
+GET /api/salary-insights/avg-salary-by-country
+GET /api/salary-insights/salary-by-country
+GET /api/salary-insights/average-by-job-title-country
+GET /api/salary-insights/hr-metrics
+GET /api/salary-insights/summary
+```
+
+Salary insight responses use `annualSalaryCents`-derived values such as `minSalaryCents`, `maxSalaryCents`, `avgSalaryCents`, and `totalPayrollCents`.
 
 ## Current Scope
 
@@ -54,6 +69,7 @@ The employee schema is tuned for 10,000+ rows and the expected API access patter
 - Salary is stored as `annualSalaryCents` so SQLite can sort and aggregate with integer arithmetic.
 - List endpoints use composite indexes ending in `createdAt, id` for stable paginated ordering.
 - Department, role, status, location, and employment type filters have indexes shaped around common filtered lists.
+- Country indexes support country-level salary aggregations and HR headcount views.
 - Salary insight queries can use status-first salary indexes for active payroll totals, top earners, and department/role salary breakdowns.
 - Name sorting has a dedicated `lastName, firstName, id` index.
 

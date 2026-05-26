@@ -20,6 +20,7 @@ model Employee {
   status            EmployeeStatus @default(ACTIVE)
   joiningDate       DateTime
   location          String?
+  country           String
   annualSalaryCents Int
   currency          String         @default("INR")
   createdAt         DateTime       @default(now())
@@ -30,10 +31,13 @@ model Employee {
   @@index([department, status, createdAt, id], map: "idx_employee_department_status_created_at_id")
   @@index([role, status, createdAt, id], map: "idx_employee_role_status_created_at_id")
   @@index([location, status], map: "idx_employee_location_status")
+  @@index([country, status], map: "idx_employee_country_status")
   @@index([employmentType, status], map: "idx_employee_employment_type_status")
   @@index([joiningDate, id], map: "idx_employee_joining_date_id")
   @@index([lastName, firstName, id], map: "idx_employee_name")
   @@index([status, annualSalaryCents], map: "idx_employee_status_salary")
+  @@index([status, country, annualSalaryCents], map: "idx_employee_status_country_salary")
+  @@index([status, role, country, annualSalaryCents], map: "idx_employee_status_role_country_salary")
   @@index([status, department, annualSalaryCents], map: "idx_employee_status_department_salary")
   @@index([status, role, annualSalaryCents], map: "idx_employee_status_role_salary")
 }

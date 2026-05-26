@@ -38,6 +38,10 @@ export class EmployeeQueryDto {
   role?: string;
 
   @IsOptional()
+  @IsString()
+  country?: string;
+
+  @IsOptional()
   @Transform(({ value }) => Number(value))
   @IsInt()
   @Min(1)

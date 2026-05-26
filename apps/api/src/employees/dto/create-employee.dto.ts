@@ -58,6 +58,11 @@ export class CreateEmployeeDto {
   @Length(2, 100)
   location?: string;
 
+  @IsString()
+  @IsNotEmpty()
+  @Length(2, 80)
+  country: string;
+
   @IsDecimal({ decimal_digits: '0,2' })
   @Matches(/^\d+(\.\d{1,2})?$/)
   baseSalary: string;
