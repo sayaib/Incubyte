@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Employee {
+  id             String         @id @default(cuid())
+  employeeCode   String         @unique
+  firstName      String
+  lastName       String
+  email          String         @unique
+  phone          String?
+  department     Department
+  role           String
+  employmentType EmploymentType
+  status         EmployeeStatus @default(ACTIVE)
+  joiningDate    DateTime
+  location       String?
+  baseSalary     Decimal
+  currency       String         @default("INR")
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([department])
+  @@index([status])
+  @@index([role])
+  @@index([joiningDate])
+}
+
+enum Department {
+  ENGINEERING
+  PRODUCT
+  DESIGN
+  SALES
+  MARKETING
+  HR
+  FINANCE
+  OPERATIONS
+  SUPPORT
+  LEGAL
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERN
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+  TERMINATED
+}

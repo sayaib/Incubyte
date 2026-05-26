@@ -1,0 +1,14 @@
+{
+  "name": "salary-management-system",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "api:dev": "npm run start:dev -w apps/api",
+    "api:build": "npm run build -w apps/api",
+    "api:test": "npm run test -w apps/api",
+    "api:prisma:generate": "npm run prisma:generate -w apps/api",
+    "api:prisma:migrate": "npm run prisma:migrate -w apps/api"
+  }
+}
